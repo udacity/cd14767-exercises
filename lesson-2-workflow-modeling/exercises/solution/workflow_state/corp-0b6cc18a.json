@@ -1,0 +1,27 @@
+{
+  "session_id": "corp-0b6cc18a",
+  "event_request": {
+    "event_id": "CORP-2025-001",
+    "event_type": "corporate",
+    "attendee_count": 200,
+    "budget": 35000,
+    "date": "2025-08-20",
+    "location_preference": "Downtown Conference Center",
+    "special_requirements": [
+      "A/V Equipment",
+      "Breakout Rooms",
+      "WiFi"
+    ],
+    "dietary_restrictions": [],
+    "accessibility_needs": []
+  },
+  "current_node_id": "start",
+  "status": "completed",
+  "transitions": [],
+  "context": {},
+  "checkpoints": [],
+  "error_log": [],
+  "started_at": "2025-12-12T11:03:25.612697",
+  "updated_at": "2025-12-12T11:03:25.924497",
+  "completed_at": "2025-12-12T11:03:25.924497"
+}

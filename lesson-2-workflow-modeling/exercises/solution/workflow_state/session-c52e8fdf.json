@@ -1,0 +1,23 @@
+{
+  "session_id": "session-c52e8fdf",
+  "event_request": {
+    "event_id": "EVT-001",
+    "event_type": "corporate",
+    "attendee_count": 150,
+    "budget": 25000,
+    "date": "2025-06-15",
+    "location_preference": "Downtown",
+    "special_requirements": [],
+    "dietary_restrictions": [],
+    "accessibility_needs": []
+  },
+  "current_node_id": "start",
+  "status": "completed",
+  "transitions": [],
+  "context": {},
+  "checkpoints": [],
+  "error_log": [],
+  "started_at": "2025-11-24T11:01:19.037765",
+  "updated_at": "2025-11-24T11:01:19.343947",
+  "completed_at": "2025-11-24T11:01:19.343947"
+}

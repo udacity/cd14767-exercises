@@ -1,0 +1,29 @@
+{
+  "session_id": "pub-4da8fc05",
+  "event_request": {
+    "event_id": "PUB-2025-001",
+    "event_type": "public",
+    "attendee_count": 300,
+    "budget": 12000,
+    "date": "2025-07-04",
+    "location_preference": "City Park",
+    "special_requirements": [
+      "Outdoor Setup",
+      "Sound System"
+    ],
+    "dietary_restrictions": [],
+    "accessibility_needs": [
+      "Wheelchair Access",
+      "ASL Interpreter"
+    ]
+  },
+  "current_node_id": "start",
+  "status": "completed",
+  "transitions": [],
+  "context": {},
+  "checkpoints": [],
+  "error_log": [],
+  "started_at": "2025-12-12T11:03:25.925466",
+  "updated_at": "2025-12-12T11:03:26.234410",
+  "completed_at": "2025-12-12T11:03:26.234410"
+}
