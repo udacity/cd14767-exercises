@@ -36,7 +36,13 @@ def setup_environment():
     Returns configuration for ADK agents.
     """
     project_id = os.getenv('PROJECT_ID', 'your-gcp-project-id')
-    location = os.getenv('LOCATION', 'us-central1')
+    location = os.getenv('LOCATION', 'global')
+
+    # ADK's runner builds its own Gemini client from these three variables; it does not read PROJECT_ID or LOCATION
+    os.environ.setdefault('GOOGLE_GENAI_USE_VERTEXAI', 'TRUE')
+    if os.getenv('PROJECT_ID'):  # unset: ADK uses the project of the key file
+        os.environ.setdefault('GOOGLE_CLOUD_PROJECT', project_id)
+    os.environ.setdefault('GOOGLE_CLOUD_LOCATION', location)
 
     print(f"🔧 Environment Configuration:")
     print(f"   Project: {project_id}")
@@ -153,13 +159,13 @@ class TicketResolverAgent:
 #
 # Key Concepts:
 #   - Vertex AI client initialization
-#   - Model selection (gemini-2.5-flash)
+#   - Model selection (gemini-3.8-flash)
 #   - Generation configuration
 #   - Agent initialization with model
 #
 # Instructions:
 #   1. Initialize Vertex AI Gemini client
-#   2. Select appropriate model (gemini-2.5-flash recommended)
+#   2. Select appropriate model (gemini-3.8-flash recommended)
 #   3. Configure generation parameters (temperature, max_tokens, etc.)
 #   4. Initialize agents with configured model
 #   5. Test LLM calls with sample tickets
@@ -174,7 +180,7 @@ class TicketResolverAgent:
 #     location=location
 # )
 #
-# model_name = 'gemini-2.5-flash'
+# model_name = os.getenv('MODEL_NAME', 'gemini-3.8-flash')
 # classifier_agent = TicketClassifierAgent(model=model_name)
 # ```
 #
@@ -187,7 +193,7 @@ async def setup_agents_with_gemini(config: Dict[str, str]):
 
     Steps:
     1. Create Vertex AI client with project and location
-    2. Select model (gemini-2.5-flash)
+    2. Select model (gemini-3.8-flash)
     3. Initialize classifier and resolver agents with model
     4. Test with sample ticket
 
@@ -204,7 +210,7 @@ async def setup_agents_with_gemini(config: Dict[str, str]):
     print("⚠️  TODO 2a: Initialize Vertex AI Gemini client")
 
     # TODO 2b: Select model name
-    # model_name = 'gemini-2.5-flash'
+    # model_name = os.getenv('MODEL_NAME', 'gemini-3.8-flash')
     # (Configuration is done in agent __init__, not here)
     print("⚠️  TODO 2b: Select Gemini model name")
 

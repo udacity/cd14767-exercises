@@ -75,10 +75,11 @@ python -c "from google.adk.agents import LlmAgent; print('✓ ADK ready')"
 
 # Set GCP Project ID and Location
 export PROJECT_ID="your-gcp-project-id"
-export LOCATION="us-central1"  # or your preferred region
+export LOCATION="global"  # gemini-3.8-flash is not served on us-central1
+export MODEL_NAME="gemini-3.8-flash"  # optional: the code uses this model unless you set another
 
 # Example for Udacity course:
-# export PROJECT_ID="udacity-gcp-agentic-aind"
+# export PROJECT_ID="your-gcp-project-id"
 
 # Ensure you're authenticated with GCP
 gcloud auth application-default login

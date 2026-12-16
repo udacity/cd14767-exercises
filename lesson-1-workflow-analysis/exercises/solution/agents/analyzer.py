@@ -14,6 +14,7 @@ Learning Focus:
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass
 import logging
+import os
 
 # ADK imports (with fallback for students without GCP)
 try:
@@ -55,17 +56,17 @@ class TaskAnalyzer:
         if self.adk_available:
             try:
                 import vertexai
-                vertexai.init(project=project_id, location="us-central1")
+                vertexai.init(project=project_id, location=os.getenv("LOCATION", "global"))
                 
                 self.client = genai.Client(
                     vertexai=True,
                     project=project_id,
-                    location="us-central1"
+                    location=os.getenv("LOCATION", "global")
                 )
                 
                 self.llm_agent = LlmAgent(
                     name="task_analyzer",
-                    model="gemini-2.5-flash",
+                    model=os.getenv("MODEL_NAME", "gemini-3.8-flash"),
                     instruction="You are an expert task analysis agent that breaks down complex tasks into manageable components with clear dependencies and resource requirements."
                 )
             except Exception as e:

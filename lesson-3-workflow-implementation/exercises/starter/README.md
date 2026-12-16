@@ -120,13 +120,13 @@ class MyAgent(LlmAgent):
 
 **Key Concepts**:
 - Vertex AI client setup with project and location
-- Model selection (`gemini-2.5-flash`)
+- Model selection (`gemini-3.8-flash`)
 - Generation configuration (temperature, tokens, etc.)
 - Testing LLM integration
 
 **Approach**:
 1. Create Vertex AI client: `genai.Client(vertexai=True, ...)`
-2. Select model: `model_name = 'gemini-2.5-flash'`
+2. Select model: `model_name = os.getenv('MODEL_NAME', 'gemini-3.8-flash')`
 3. Initialize agents with the model
 4. Test with `await run_agent(agent, input)` (the helper in `../solution/main.py`)
 
@@ -262,7 +262,8 @@ class MyAgent(LlmAgent):
 ```bash
 # Set environment variables
 export PROJECT_ID="your-gcp-project-id"
-export LOCATION="us-central1"
+export LOCATION="global"  # gemini-3.8-flash is not served on us-central1
+export MODEL_NAME="gemini-3.8-flash"  # optional: the code uses this model unless you set another
 
 # Verify setup
 echo $PROJECT_ID
@@ -361,7 +362,7 @@ After completing all TODOs, you should have:
 
 ✅ TODO 2 SOLUTION: Integrate Vertex AI Gemini with Agents
 ✅ Initialized Vertex AI Gemini client
-✅ Selected model: gemini-2.5-flash
+✅ Selected model: gemini-3.8-flash
 ✅ Initialized all agents with Gemini model
 
 📝 Testing LLM integration with sample ticket...

@@ -67,7 +67,7 @@ class DataProcessorAgent(LlmAgent):
     TODO 2a: Implement worker agent for data processing
     """
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """TODO 2b: Initialize with system instructions - SOLUTION"""
         instructions = """You are a data processing specialist.
 
@@ -92,7 +92,7 @@ class ValidatorAgent(LlmAgent):
     TODO 2d: Implement validation worker agent
     """
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """TODO 2e: Initialize validator with instructions - SOLUTION"""
         instructions = """You are a data validation specialist.
 
@@ -117,7 +117,7 @@ class AggregatorAgent(LlmAgent):
     TODO 2g: Implement aggregator agent
     """
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """Initialize aggregator with instructions"""
         instructions = """You are a result aggregation specialist.
 
@@ -191,7 +191,7 @@ async def demo_parallel_workflow():
 
     # Setup Vertex AI
     project_id = os.getenv('PROJECT_ID')
-    location = os.getenv('LOCATION', 'us-central1')
+    location = os.getenv('LOCATION', 'global')
 
     if not project_id:
         print("⚠️  Error: PROJECT_ID environment variable not set")

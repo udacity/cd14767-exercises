@@ -193,7 +193,7 @@ Be thorough but concise in your reasoning.
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.3,
-                max_output_tokens=512,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -234,7 +234,7 @@ Be thorough but concise in your reasoning.
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.3,
-                max_output_tokens=512,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -275,7 +275,7 @@ Be thorough but concise in your reasoning.
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.4,
-                max_output_tokens=512,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -392,7 +392,7 @@ class ContentRouter:
 class ContentModerationSystem:
     """Complete content moderation system with intelligent routing"""
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """Initialize moderation system with routing and agents"""
         # Initialize all specialist agents
         self.agents = {
@@ -623,13 +623,18 @@ def setup_vertex_ai():
     Returns configuration for connecting to Vertex AI Gemini.
     """
     project_id = os.getenv('PROJECT_ID')
-    location = os.getenv('LOCATION', 'us-central1')
+    location = os.getenv('LOCATION', 'global')
 
     if not project_id:
         print("⚠️  Error: PROJECT_ID environment variable not set")
         print("   Set it with: export PROJECT_ID='your-gcp-project-id'")
-        print("   Example: export PROJECT_ID='udacity-gcp-agentic-aind'")
+        print("   Example: export PROJECT_ID='your-gcp-project-id'")
         return None
+
+    # ADK's runner builds its own Gemini client from these three variables; it does not read PROJECT_ID or LOCATION
+    os.environ.setdefault('GOOGLE_GENAI_USE_VERTEXAI', 'TRUE')
+    os.environ.setdefault('GOOGLE_CLOUD_PROJECT', project_id)
+    os.environ.setdefault('GOOGLE_CLOUD_LOCATION', location)
 
     print(f"🔧 Vertex AI Configuration:")
     print(f"   Project: {project_id}")

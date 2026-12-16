@@ -74,7 +74,7 @@ class DataProcessorAgent(LlmAgent):
     TODO 2a: Implement worker agent for data processing
     """
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """
         TODO 2b: Initialize with system instructions
         - Set name, model, and instruction for data processing
@@ -104,7 +104,7 @@ class ValidatorAgent(LlmAgent):
     TODO 2d: Implement validation worker agent
     """
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """
         TODO 2e: Initialize validator with instructions
         - Set name, model, and instruction for validation
@@ -120,7 +120,7 @@ class AggregatorAgent(LlmAgent):
     TODO 2g: Implement aggregator agent
     """
 
-    def __init__(self, model: str = "gemini-2.5-flash"):
+    def __init__(self, model: str = os.getenv("MODEL_NAME", "gemini-3.8-flash")):
         """
         TODO 2h: Initialize aggregator with instructions
         - Set name, model, and instruction for aggregation
