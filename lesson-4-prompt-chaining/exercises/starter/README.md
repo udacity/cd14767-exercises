@@ -109,8 +109,8 @@ class CriticAgent(LlmAgent):
 **Example Pattern:**
 ```python
 def create_refinement_loop(max_iterations=3):
-    researcher = ResearcherAgent(model="gemini-2.5-flash")
-    critic = CriticAgent(model="gemini-2.5-flash")
+    researcher = ResearcherAgent(model="gemini-3.8-flash")
+    critic = CriticAgent(model="gemini-3.8-flash")
 
     loop = LoopAgent(
         name="refinement_loop",

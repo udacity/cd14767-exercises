@@ -116,7 +116,7 @@ class ResearcherAgent(LlmAgent):
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.7,
-                max_output_tokens=1024,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -161,7 +161,7 @@ class CriticAgent(LlmAgent):
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.3,
-                max_output_tokens=768,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -183,7 +183,7 @@ class CriticAgent(LlmAgent):
 # HINT: The order in sub_agents matters - researcher first, then critic
 # ============================================================================
 
-def create_refinement_loop(model_name: str = "gemini-2.5-flash",
+def create_refinement_loop(model_name: str = os.getenv("MODEL_NAME", "gemini-3.8-flash"),
                           max_iterations: int = 3) -> LoopAgent:
     """
     Creates a LoopAgent for iterative research answer refinement.
@@ -436,7 +436,7 @@ async def run_iterative_refinement_workflow(question: ResearchQuestion):
 
     # TODO 5.1: Create the refinement loop
     print("\n1️⃣  Creating LoopAgent for iterative refinement...")
-    model_name = "gemini-2.5-flash"
+    model_name = os.getenv("MODEL_NAME", "gemini-3.8-flash")
     # refinement_loop = create_refinement_loop(
     #     model_name=model_name,
     #     max_iterations=question.max_iterations

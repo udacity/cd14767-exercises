@@ -14,6 +14,7 @@ Learning Goals:
 from typing import Dict, List, Any, Optional
 import logging
 import json
+import os
 
 # ADK imports (with fallback for students without GCP)
 try:
@@ -48,7 +49,7 @@ class TaskAnalyzer:
         if self.adk_available:
             try:
                 # TODO 1a: Initialize Vertex AI
-                # Hint: vertexai.init(project=project_id, location="us-central1")
+                # Hint: vertexai.init(project=project_id, location=os.getenv("LOCATION", "global"))
                 pass
 
                 # TODO 1b: Create genai.Client
@@ -56,7 +57,7 @@ class TaskAnalyzer:
                 pass
 
                 # TODO 1c: Create LlmAgent
-                # Hint: LlmAgent(name="task_analyzer", model="gemini-2.5-flash", instruction="...")
+                # Hint: LlmAgent(name="task_analyzer", model=os.getenv("MODEL_NAME", "gemini-3.8-flash"), instruction="...")
                 # The instruction should describe the agent's role in task decomposition
                 pass
 

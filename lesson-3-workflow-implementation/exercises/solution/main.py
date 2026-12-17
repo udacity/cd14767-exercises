@@ -28,7 +28,13 @@ from google.genai import types
 def setup_environment():
     """Setup Google Cloud and Vertex AI environment."""
     project_id = os.getenv('PROJECT_ID', 'your-gcp-project-id')
-    location = os.getenv('LOCATION', 'us-central1')
+    location = os.getenv('LOCATION', 'global')
+
+    # ADK's runner builds its own Gemini client from these three variables; it does not read PROJECT_ID or LOCATION
+    os.environ.setdefault('GOOGLE_GENAI_USE_VERTEXAI', 'TRUE')
+    if os.getenv('PROJECT_ID'):  # unset: ADK uses the project of the key file
+        os.environ.setdefault('GOOGLE_CLOUD_PROJECT', project_id)
+    os.environ.setdefault('GOOGLE_CLOUD_LOCATION', location)
 
     print(f"🔧 Environment Configuration:")
     print(f"   Project: {project_id}")
@@ -113,7 +119,7 @@ Return ONLY valid JSON in this exact format:
             instruction=instruction,  # ADK uses 'instruction' not 'system_prompt'
             generate_content_config=GenerateContentConfig(
                 temperature=0.3,  # Low temperature for consistent classification
-                max_output_tokens=256,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -154,7 +160,7 @@ Return ONLY valid JSON in this exact format:
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.5,  # Slightly higher for creative solutions
-                max_output_tokens=512,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -193,7 +199,7 @@ Return ONLY valid JSON:
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.7,  # Higher for natural, friendly language
-                max_output_tokens=512,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -222,8 +228,8 @@ async def setup_agents_with_gemini(config: Dict[str, str]):
     )
     print(f"✅ Initialized Vertex AI Gemini client")
 
-    # Select model - using Gemini 2.5 Flash for fast, cost-effective inference
-    model_name = 'gemini-2.5-flash'
+    # Select model: set MODEL_NAME to use another Gemini model without editing the code
+    model_name = os.getenv('MODEL_NAME', 'gemini-3.8-flash')
     print(f"✅ Selected model: {model_name}")
 
     # Initialize all agents with the model name (ADK agents expect string model name)

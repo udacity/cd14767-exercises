@@ -107,7 +107,7 @@ Focus on accuracy and clarity. Each iteration should show clear improvement."""
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.7,
-                max_output_tokens=1024,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -154,7 +154,7 @@ Otherwise set should_stop=false to trigger another iteration."""
             instruction=instruction,
             generate_content_config=GenerateContentConfig(
                 temperature=0.3,
-                max_output_tokens=768,
+                max_output_tokens=8192,
                 response_mime_type="application/json"
             )
         )
@@ -168,7 +168,7 @@ Otherwise set should_stop=false to trigger another iteration."""
 # Key: Loop terminates when critic returns escalate=True OR max_iterations hit
 # ============================================================================
 
-def create_refinement_loop(model_name: str = "gemini-2.5-flash",
+def create_refinement_loop(model_name: str = os.getenv("MODEL_NAME", "gemini-3.8-flash"),
                           max_iterations: int = 3) -> LoopAgent:
     """
     Creates a LoopAgent for iterative research answer refinement.
@@ -383,7 +383,7 @@ async def run_iterative_refinement_workflow(question: ResearchQuestion):
 
     # Step 1: Create the refinement loop
     print("\n1️⃣  Creating LoopAgent for iterative refinement...")
-    model_name = "gemini-2.5-flash"
+    model_name = os.getenv("MODEL_NAME", "gemini-3.8-flash")
     refinement_loop = create_refinement_loop(
         model_name=model_name,
         max_iterations=question.max_iterations
