@@ -30,6 +30,7 @@ from enum import Enum
 
 # ADK Imports
 from google.adk.agents import LlmAgent
+from google.adk.runners import InMemoryRunner
 from google import genai
 from google.genai.types import GenerateContentConfig
 from google.genai import types
@@ -41,24 +42,25 @@ from google.genai import types
 
 async def run_agent(agent: LlmAgent, user_message: str) -> str:
     """
-    Helper to run a single LlmAgent directly using its run_async method.
+    Helper to run a single LlmAgent with an InMemoryRunner and return its final text.
     This is provided for you - focus on the TODOs below.
     """
+    runner = InMemoryRunner(agent=agent)
     user_id = "routing_user"
-    session_id = f"session_{int(time.time() * 1000000)}"
+    session = await runner.session_service.create_session(
+        app_name=runner.app_name, user_id=user_id
+    )
 
-    final_response = None
-    async for event in agent.run_async(
+    final_text = None
+    async for event in runner.run_async(
         user_id=user_id,
-        session_id=session_id,
+        session_id=session.id,
         new_message=types.Content(parts=[types.Part(text=user_message)])
     ):
-        if hasattr(event, 'agent_response') and event.agent_response:
-            final_response = event.agent_response
+        if event.is_final_response() and event.content and event.content.parts:
+            final_text = event.content.parts[0].text
 
-    if final_response and hasattr(final_response, 'text'):
-        return final_response.text
-    return "{}"
+    return final_text or "{}"
 
 
 # ============================================================================

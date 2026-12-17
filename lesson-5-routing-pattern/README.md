@@ -85,7 +85,7 @@ export LOCATION="us-central1"  # or your preferred region
 gcloud auth application-default login
 
 # Navigate to lesson directory
-cd course-2-agentic-workflows-adk/lesson-5-routing-pattern/exercises/starter
+cd lesson-5-routing-pattern/exercises/starter
 ```
 
 ## 🏗️ Implementation Guide

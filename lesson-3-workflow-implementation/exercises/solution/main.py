@@ -53,22 +53,24 @@ async def run_agent(agent: LlmAgent, user_message: str) -> dict:
     """
     runner = InMemoryRunner(agent=agent)
 
-    # Use unique session ID for each run to avoid session conflicts
+    # Create a fresh session for each run: run_async needs an existing session
     user_id = "lesson3_user"
-    session_id = f"session_{int(time.time() * 1000000)}"  # Microsecond precision
+    session = await runner.session_service.create_session(
+        app_name=runner.app_name, user_id=user_id
+    )
 
-    final_response = None
+    final_text = None
     async for event in runner.run_async(
         user_id=user_id,
-        session_id=session_id,
+        session_id=session.id,
         new_message=types.Content(parts=[types.Part(text=user_message)])
     ):
-        # Capture the final agent response
-        if hasattr(event, 'agent_response') and event.agent_response:
-            final_response = event.agent_response
+        # Keep the text of the last final response
+        if event.is_final_response() and event.content and event.content.parts:
+            final_text = event.content.parts[0].text
 
-    if final_response and hasattr(final_response, 'text'):
-        return json.loads(final_response.text)
+    if final_text:
+        return json.loads(final_text)
     else:
         return {}
 
@@ -277,8 +279,9 @@ async def build_coordination_workflows(agents: Dict[str, Any]):
 
     print("\n✅ Hybrid Pattern:")
     print("   SequentialAgent(")
+    print("       name='hybrid',")
     print("       sub_agents=[")
-    print("           ParallelAgent(sub_agents=[a1, a2]),  # Parallel first")
+    print("           ParallelAgent(name='parallel_step', sub_agents=[a1, a2]),  # Parallel first")
     print("           agent3,                              # Then sequential")
     print("           agent4")
     print("       ]")

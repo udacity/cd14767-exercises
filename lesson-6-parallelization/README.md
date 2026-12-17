@@ -84,7 +84,7 @@ export LOCATION="us-central1"  # or your preferred region
 gcloud auth application-default login
 
 # Navigate to lesson directory
-cd course-2-agentic-workflows-adk/lesson-6-parallelization/exercises/starter
+cd lesson-6-parallelization/exercises/starter
 ```
 
 ## 🏗️ Implementation Guide

@@ -97,7 +97,6 @@ WorkflowNode(
 ```
 lesson-2-workflow-modeling/
 ├── README.md                    # This file
-├── FILM_GUIDE.md               # Instructor recording guide
 └── exercises/
     ├── starter/                 # Your starting point (8 TODOs)
     │   ├── main.py             # 6 TODOs - Main exercises

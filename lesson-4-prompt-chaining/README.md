@@ -99,7 +99,6 @@ Output: Refined, validated answer
 ```
 lesson-4-prompt-chaining/
 ├── README.md                           # This file
-├── FILM_GUIDE.md                       # Instructor recording guide
 └── exercises/
     ├── starter/
     │   ├── main.py                     # 5 TODOs to complete
@@ -124,7 +123,7 @@ lesson-4-prompt-chaining/
 ## Getting Started
 
 ```bash
-cd course-2-agentic-workflows-adk/lesson-4-prompt-chaining/exercises/starter
+cd lesson-4-prompt-chaining/exercises/starter
 python main.py
 ```
 
