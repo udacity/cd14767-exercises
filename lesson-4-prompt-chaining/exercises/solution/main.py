@@ -164,7 +164,7 @@ Otherwise set should_stop=false to trigger another iteration."""
 # TODO 2: Build LoopAgent with Termination Conditions (~20 min)
 # ============================================================================
 # Goal: Create LoopAgent that loops until quality met or max iterations reached
-# Pattern: LoopAgent(sub_agents=[researcher, critic], max_iterations=N)
+# Pattern: LoopAgent(name="research_refinement_loop", sub_agents=[researcher, critic], max_iterations=N)
 # Key: Loop terminates when critic returns escalate=True OR max_iterations hit
 # ============================================================================
 

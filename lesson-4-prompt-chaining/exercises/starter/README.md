@@ -43,12 +43,12 @@ This lesson teaches you how to implement iterative refinement patterns using Goo
 
 ```bash
 # Navigate to starter directory
-cd course-2-agentic-workflows-adk/lesson-4-prompt-chaining/exercises/starter-streamlined
+cd lesson-4-prompt-chaining/exercises/starter
 
 # Activate virtual environment (if not already active)
-source ../../../../.venv/bin/activate  # macOS/Linux
+source ../../../.venv/bin/activate  # macOS/Linux
 # or
-../../../../.venv/Scripts/activate  # Windows
+../../../.venv/Scripts/activate  # Windows
 
 # Run the starter code
 python main.py
@@ -100,7 +100,7 @@ class CriticAgent(LlmAgent):
 - Understand two termination conditions
 
 **Key Concepts:**
-- `LoopAgent(sub_agents=[gen, val], max_iterations=N)`
+- `LoopAgent(name="refinement_loop", sub_agents=[gen, val], max_iterations=N)`
 - Runs sub_agents in order repeatedly: gen → val → gen → val → ...
 - **Termination condition 1:** Any sub_agent returns `escalate=True`
 - **Termination condition 2:** `max_iterations` reached (safety)
@@ -269,7 +269,7 @@ The research domain directly aligns with capstone requirements.
 ## Next Steps
 
 After completing this lesson:
-1. Review solution in `../solution-streamlined/` for complete implementation
+1. Review solution in `../solution/` for complete implementation
 2. Experiment with different max_iterations values
 3. Try different quality thresholds and termination criteria
 4. Modify for different domains (code review, content generation, etc.)

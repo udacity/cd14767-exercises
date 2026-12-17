@@ -187,7 +187,7 @@ async def setup_agents_with_gemini(config: Dict[str, str]):
 
     Steps:
     1. Create Vertex AI client with project and location
-    2. Select model (gemini-2.0-flash-exp)
+    2. Select model (gemini-2.5-flash)
     3. Initialize classifier and resolver agents with model
     4. Test with sample ticket
 
@@ -302,7 +302,7 @@ async def build_coordination_workflows(agents: Dict[str, Any]):
     # TODO 3c: Print Hybrid Pattern explanation
     print("⚠️  TODO 3c: Explain Hybrid Pattern")
     # print("\n✅ Hybrid Pattern:")
-    # print("   SequentialAgent(sub_agents=[ParallelAgent(...), agent3, agent4])")
+    # print("   SequentialAgent(name='hybrid', sub_agents=[ParallelAgent(...), agent3, agent4])")
     # print("   → Combines both patterns for complex workflows")
 
     # TODO 3d: Print key insight
@@ -345,13 +345,13 @@ async def build_coordination_workflows(agents: Dict[str, Any]):
 # class SupportWorkflow:
 #     async def process(self, ticket_text: str) -> dict:
 #         # Step 1: Classify
-#         classification = await self.classifier.run(ticket_text)
+#         classification = await run_agent(self.classifier, ticket_text)
 #
 #         # Step 2: Route based on category
 #         resolver = self.resolvers[classification['category']]
 #
 #         # Step 3: Resolve
-#         resolution = await resolver.run(...)
+#         resolution = await run_agent(resolver, ...)
 #
 #         return result
 # ```
@@ -402,7 +402,8 @@ class SupportWorkflow:
             Complete workflow result with classification and resolution
         """
         # TODO 4a: Step 1 - Classify ticket
-        # classification = await self.classifier.run(ticket_text)
+        # (run_agent() is the helper in ../solution/main.py)
+        # classification = await run_agent(self.classifier, ticket_text)
         # category = classification['category']
         # priority = classification['priority']
 
@@ -410,11 +411,10 @@ class SupportWorkflow:
         # resolver = self.resolvers.get(category, self.resolvers['technical'])
 
         # TODO 4c: Step 3 - Generate resolution with context
-        # resolution = await resolver.run({
-        #     'ticket': ticket_text,
-        #     'priority': priority,
-        #     'category': category
-        # })
+        # resolution = await run_agent(
+        #     resolver,
+        #     f"Ticket: {ticket_text}\nPriority: {priority}\nCategory: {category}"
+        # )
 
         # TODO 4d: Step 4 - Format complete result
         # return {
@@ -639,9 +639,9 @@ async def main():
     print("   • Apply these patterns to your capstone project")
 
     print("\n📚 Resources:")
-    print("   • ADK Documentation: https://cloud.google.com/generative-ai-app-builder/docs/adk")
+    print("   • ADK Documentation: https://adk.dev/")
     print("   • Vertex AI Gemini: https://cloud.google.com/vertex-ai/docs/generative-ai/model-reference/gemini")
-    print("   • Solution Code: ../solution-streamlined/main.py")
+    print("   • Solution Code: ../solution/main.py")
 
 
 if __name__ == "__main__":

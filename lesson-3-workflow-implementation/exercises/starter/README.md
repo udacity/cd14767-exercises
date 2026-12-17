@@ -59,10 +59,10 @@ pip install google-genai google-adk
 ```
 lesson-3-workflow-implementation/
 ├── exercises/
-│   ├── starter-streamlined/
+│   ├── starter/
 │   │   ├── main.py          # ← You'll complete 5 TODOs here
 │   │   └── README.md        # ← You are here
-│   └── solution-streamlined/
+│   └── solution/
 │       └── main.py          # Reference solution (check after completing)
 ```
 
@@ -85,7 +85,7 @@ lesson-3-workflow-implementation/
 1. Import `LlmAgent` from `google.adk.agents`
 2. Create class that inherits from `LlmAgent`
 3. Define system prompt in `__init__` method
-4. Call `super().__init__()` with model and system_prompt
+4. Call `super().__init__()` with name, model and instruction
 
 **Example Pattern**:
 ```python
@@ -93,10 +93,11 @@ from google.adk.agents import LlmAgent
 
 class MyAgent(LlmAgent):
     def __init__(self, model):
-        system_prompt = "You are an agent that..."
+        instruction = "You are an agent that..."
         super().__init__(
+            name="my_agent",
             model=model,
-            system_prompt=system_prompt
+            instruction=instruction
         )
 ```
 
@@ -119,15 +120,15 @@ class MyAgent(LlmAgent):
 
 **Key Concepts**:
 - Vertex AI client setup with project and location
-- Model selection (`gemini-2.0-flash-exp`)
+- Model selection (`gemini-2.5-flash`)
 - Generation configuration (temperature, tokens, etc.)
 - Testing LLM integration
 
 **Approach**:
 1. Create Vertex AI client: `genai.Client(vertexai=True, ...)`
-2. Select model: `client.models.gemini_2_0_flash_exp`
+2. Select model: `model_name = 'gemini-2.5-flash'`
 3. Initialize agents with the model
-4. Test with `await agent.run(input)`
+4. Test with `await run_agent(agent, input)` (the helper in `../solution/main.py`)
 
 **Configuration Recommendations**:
 - **Classification**: Low temperature (0.3-0.5) for consistency
@@ -157,8 +158,8 @@ class MyAgent(LlmAgent):
 
 **Approach**:
 1. Import coordination agents: `from google.adk.agents import SequentialAgent, ParallelAgent`
-2. Create sequential: `SequentialAgent(agents=[agent1, agent2, agent3])`
-3. Create parallel: `ParallelAgent(agents=[agent1, agent2, agent3])`
+2. Create sequential: `SequentialAgent(name="sequential_workflow", sub_agents=[agent1, agent2, agent3])`
+3. Create parallel: `ParallelAgent(name="parallel_workflow", sub_agents=[agent4, agent5, agent6])` (an agent belongs to one workflow only)
 4. Test each pattern with sample tickets
 
 **When to Use Each Pattern**:
@@ -206,7 +207,7 @@ class MyAgent(LlmAgent):
 
 **Tips**:
 - Think of it as a pipeline where each step adds information
-- Use `await agent.run(input)` for each step
+- Use `await run_agent(agent, input)` for each step (the helper in `../solution/main.py`)
 - Store intermediate results to include in final output
 - Handle routing with `resolvers.get(category, default_resolver)`
 
@@ -280,7 +281,7 @@ gcloud config set project $PROJECT_ID
 
 ### 4. Run the Starter Code
 ```bash
-cd lesson-3-workflow-implementation/exercises/starter-streamlined
+cd lesson-3-workflow-implementation/exercises/starter
 python main.py
 ```
 
@@ -299,7 +300,7 @@ Each TODO builds on the previous one.
 2. **Check the solution pattern** - Example code is provided in comments
 3. **Implement incrementally** - Test after each TODO
 4. **Run frequently** - See your progress with `python main.py`
-5. **Check the solution** - After attempting, compare with `../solution-streamlined/main.py`
+5. **Check the solution** - After attempting, compare with `../solution/main.py`
 
 ### Testing Strategy
 
@@ -360,7 +361,7 @@ After completing all TODOs, you should have:
 
 ✅ TODO 2 SOLUTION: Integrate Vertex AI Gemini with Agents
 ✅ Initialized Vertex AI Gemini client
-✅ Selected model: gemini-2.0-flash-exp
+✅ Selected model: gemini-2.5-flash
 ✅ Initialized all agents with Gemini model
 
 📝 Testing LLM integration with sample ticket...
@@ -428,12 +429,12 @@ The skills you're learning here are **foundational** for your capstone project:
 ## Additional Resources
 
 ### Documentation
-- [ADK Documentation](https://cloud.google.com/generative-ai-app-builder/docs/adk)
+- [ADK Documentation](https://adk.dev/)
 - [Vertex AI Gemini](https://cloud.google.com/vertex-ai/docs/generative-ai/model-reference/gemini)
 - [Python Asyncio Guide](https://docs.python.org/3/library/asyncio.html)
 
 ### Getting Help
-- Review solution: `../solution-streamlined/main.py`
+- Review solution: `../solution/main.py`
 - Check inline TODO comments for detailed instructions
 - Review example patterns in comments
 
@@ -458,27 +459,28 @@ from google.genai.types import GenerateContentConfig
 class MyAgent(LlmAgent):
     def __init__(self, model):
         super().__init__(
+            name="my_agent",
             model=model,
-            system_prompt="Agent behavior...",
-            config=GenerateContentConfig(temperature=0.5)
+            instruction="Agent behavior...",
+            generate_content_config=GenerateContentConfig(temperature=0.5)
         )
 ```
 
 ### Workflow Patterns
 ```python
 # Sequential
-sequential = SequentialAgent(agents=[a1, a2, a3], name="seq")
+sequential = SequentialAgent(name="seq", sub_agents=[a1, a2, a3])
 
-# Parallel
-parallel = ParallelAgent(agents=[a1, a2, a3], name="par")
+# Parallel (an agent belongs to one workflow only, so use other agents here)
+parallel = ParallelAgent(name="par", sub_agents=[b1, b2, b3])
 
 # Hybrid
-hybrid = SequentialAgent(agents=[parallel, a4], name="hybrid")
+hybrid = SequentialAgent(name="hybrid", sub_agents=[parallel, a4])
 ```
 
 ### Running Agents
 ```python
-result = await agent.run(input_text)
+result = await run_agent(agent, input_text)  # the helper in solution/main.py
 ```
 
 ---

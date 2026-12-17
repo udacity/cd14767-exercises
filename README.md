@@ -1,4 +1,4 @@
-# Course 2: Agentic Workflows with ADK
+# Agentic Workflows with ADK
 
 ## Course Overview
 
@@ -25,7 +25,7 @@ This course teaches you to design, implement, and deploy multi-agent systems usi
 | [Lesson 8](./lesson-8-orchestrator-workers/) | Orchestrator-Workers Pattern | 60 min | Dynamic delegation, multi-agent systems |
 
 ### **Capstone Project**
-[**AI Research Assistant**](./project-research-assistant/) - Build a comprehensive research agent that demonstrates all 8 workflow patterns in an integrated system for automated knowledge synthesis.
+**AI Research Assistant** - Build a comprehensive research agent that demonstrates all 8 workflow patterns in an integrated system for automated knowledge synthesis.
 
 
 ## Setup Instructions
@@ -34,7 +34,7 @@ This course teaches you to design, implement, and deploy multi-agent systems usi
 ```bash
 # Clone the course repository
 git clone [repository-url]
-cd course-2-agentic-workflows-adk
+cd cd14767-exercises
 
 # Install dependencies
 pip install -r requirements.txt
