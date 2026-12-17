@@ -1,4 +1,4 @@
-# Course 2: Agentic Workflows with ADK
+# Agentic Workflows with ADK
 
 ## Course Overview
 
